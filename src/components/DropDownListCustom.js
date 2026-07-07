@@ -20,7 +20,7 @@ export const DropDownListCustom = (props) => {
       <TouchableOpacity style={[baseStylesValue,mainstyles.shadowG5r5, isShowList ? activeStylesValue : {}]} onPress={()=>{Keyboard.dismiss(), setIsShowList(prev=> !prev)}}>
         <View style={[mainstyles.rowalCjcSb,{height: 40}]}>
           {
-            value === null ?
+            value == null || value === '' ?
             <Text style={[mainstyles.text14R,{color: THEME.GREY700}]}>{text}</Text>
             :<Text style={[mainstyles.text14R,{color: THEME.GREY900}]}>{value}</Text>
           }

@@ -13,7 +13,7 @@
   // You can add your custom initial props in the dictionary below.
   // They will be passed down to the ViewController used by React Native.
   self.initialProps = @{};
-  [GMSServices provideAPIKey:@"AAIzaSyAUa9KFicXqp1DMmLvOjYyCvlO3hoSxVlk"]; //API key IOS Map in credentials - add this line using the api key obtained from Google Console
+  [GMSServices provideAPIKey:@"AIzaSyAUa9KFicXqp1DMmLvOjYyCvlO3hoSxVlk"]; //API key IOS Map in credentials - add this line using the api key obtained from Google Console
 
   return [super application:application didFinishLaunchingWithOptions:launchOptions];
 }

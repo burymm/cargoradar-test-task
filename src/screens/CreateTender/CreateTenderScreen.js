@@ -20,6 +20,7 @@ import ListPoints from '../../components/ListPoints/ListPoints';
 import InfoAskWindow from '../../components/Modal/InfoAskWindow';
 import { HeaderTitleComponentNoBg } from '../../components/Headers/HeaderTitleComponentNoBg';
 import { DefaultBtnOutline } from '../../components/Buttons/DefaultBtnOutline';
+import { DropDownListCustom } from '../../components/DropDownListCustom';
 
 //functions && features && slice
 import { askResetTender, height, promptSuccCrTend, width } from '../../util/helperConst';
@@ -64,6 +65,15 @@ const CreateTenderScreen = ({route,navigation}) => {
   const [isSuccessedCreate, setIsSuccessedCreate] = useState(false)
   const [isShowReset, setIsShowReset] = useState(false)
   const [tenderDataToNav,setTenderDataToNav] = useState(null)
+  const [transportType, setTransportType] = useState(dataTender.data.transportType || '')
+  const transportTypes = [
+    {title: 'Тент'},
+    {title: 'Рефрижератор'},
+    {title: 'Изотерм'},
+    {title: 'Бортовой'},
+    {title: 'Контейнер'},
+    {title: 'Самосвал'},
+  ]
   const dispatch = useDispatch()
   // console.log('dataTender', JSON.stringify(dataTender,null,2) )
   // console.log('dataTender',JSON.stringify(dataTender.startPoints,null,2) )
@@ -139,6 +149,7 @@ const CreateTenderScreen = ({route,navigation}) => {
       dispatch(onResetTender()) 
       setTitle('')
       setDiscription('')
+      setTransportType('')
       setSum(0)
       setSumWeight(0)
       setIsDisableBtn(true)
@@ -288,6 +299,7 @@ const CreateTenderScreen = ({route,navigation}) => {
       // console.log('dataTender', dataTender)
       console.log('updatedStartPoints', updatedStartPoints)
       let tenderObj = {
+        'transportType': transportType,
         'status': 'publish', // create - когда будет админка
         'statusMsg': '',
         'archived': false,
@@ -428,6 +440,9 @@ const CreateTenderScreen = ({route,navigation}) => {
     if(dataTender.data.description?.length> 0) {
       setDiscription(dataTender.data.description)
     }
+    if(dataTender.data.transportType?.length> 0) {
+      setTransportType(dataTender.data.transportType)
+    }
   },[])
   
     return (
@@ -558,6 +573,20 @@ const CreateTenderScreen = ({route,navigation}) => {
                         />
                       </View>
         
+                    </View>
+
+                    <View style={[styles.whiteComponent,mainstyles.shadowPr10,{marginBottom: 20, paddingHorizontal: 15, paddingVertical: 10}]}>
+                      <DropDownListCustom
+                        text={'Тип транспорта'}
+                        data={transportTypes}
+                        value={transportType}
+                        setValue={(v) => {
+                          setTransportType(v.title)
+                          dispatch(setInfoTender({type: 'transportType', data: v.title}))
+                        }}
+                        baseStylesValue={[mainstyles.shadowPr10,{borderRadius: 28, paddingHorizontal: 15}]}
+                        stylesListContainer={{paddingLeft: 0}}
+                      />
                     </View>
 
                     <View style={[styles.whiteComponent,mainstyles.shadowPr10, styles.midWrapperContent]}>
